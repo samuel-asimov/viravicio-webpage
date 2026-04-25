@@ -8,6 +8,7 @@
 html { scroll-behavior: smooth; overflow-x: clip; }
 body { font-family: var(--font-body); background: var(--bg-page); color: var(--fg-primary); width: 100%; overflow-x: clip; }
 img { max-width: 100%; display: block; }
+picture { display: contents; }
 a { text-decoration: none; }
 
 /* ── UTILITIES ── */
