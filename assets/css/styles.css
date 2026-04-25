@@ -5,8 +5,8 @@
 
 /* ── RESET & BASE ── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { font-family: var(--font-body); background: var(--bg-page); color: var(--fg-primary); overflow-x: hidden; }
+html { scroll-behavior: smooth; overflow-x: clip; }
+body { font-family: var(--font-body); background: var(--bg-page); color: var(--fg-primary); width: 100%; overflow-x: clip; }
 img { max-width: 100%; display: block; }
 a { text-decoration: none; }
 
@@ -187,3 +187,128 @@ footer { background: var(--choc-900); padding: 32px; text-align: center; }
 /* ── TEXTURE BACKGROUND ── */
 .texture-dots { background-image: radial-gradient(var(--choc-100) 1.5px, transparent 1.5px); background-size: 28px 28px; }
 .texture-dots-pink { background-image: radial-gradient(var(--pink-100) 1.5px, transparent 1.5px); background-size: 28px 28px; }
+
+/* ================================================
+   RESPONSIVE — desktop-first, 5 breakpoints
+   1024 → tablet large
+    900 → tablet portrait (beneficios + depo)
+    768 → mobile large (collapse hero)
+    640 → mobile (1 coluna premium nos produtos)
+    480 → mobile small (densidade compacta)
+   ================================================ */
+
+/* ── ≤1024px: TABLET LARGE ── */
+@media (max-width: 1024px) {
+  .produtos-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .produtos-grid-brigadeirao { gap: 20px; }
+  .hero-content { gap: 40px; }
+  .hero-circle { width: min(380px, 44vw); height: min(380px, 44vw); }
+  .como-bg { padding: 48px; }
+  .depo-bg { padding: 56px 48px; }
+  .beneficios { gap: 40px; }
+}
+
+/* ── ≤900px: BENEFÍCIOS + DEPO viram 1 coluna ── */
+@media (max-width: 900px) {
+  .beneficios { grid-template-columns: 1fr; gap: 32px; }
+  .beneficios-visual { height: auto; aspect-ratio: 4 / 5; max-height: 480px; }
+  .beneficios-cta { display: flex; width: 100%; justify-content: center; margin-top: 16px; padding: 16px 24px; }
+  .depo-bg { padding: 56px 32px; }
+  .depo-grid { grid-template-columns: 1fr; gap: 16px; max-width: 560px; margin-left: auto; margin-right: auto; }
+}
+
+/* ── ≤768px: HERO empilhado, COMO 1 coluna ── */
+@media (max-width: 768px) {
+  /* Nav */
+  nav { padding: 0 20px; height: 64px; }
+  .nav-logo { font-size: 22px; }
+
+  /* Hero */
+  .hero { min-height: auto; padding-top: 88px; padding-bottom: 56px; }
+  .hero-content { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+  .hero-text { display: flex; flex-direction: column; align-items: center; }
+  .hero-tag { margin-bottom: 20px; }
+  .hero-sub { font-size: 16px; max-width: none; margin-bottom: 28px; }
+  .hero-ctas { width: 100%; flex-direction: column; margin-bottom: 32px; }
+  .hero-ctas .btn { width: 100%; justify-content: center; }
+  .hero-proof { justify-content: center; flex-wrap: wrap; }
+  .hero-circle { width: min(360px, 80vw); height: min(360px, 80vw); }
+  .hero-bg-blob--tr { width: 320px; height: 320px; top: -80px; right: -120px; }
+  .hero-bg-blob--bl { width: 200px; height: 200px; bottom: -60px; left: -60px; }
+  .hero-badge-float--bl { bottom: 16px; left: 8px; }
+  .hero-badge-float--tr { top: 16px; right: 8px; }
+
+  /* Trust */
+  .trust-bar-inner { gap: 28px 32px; }
+  .trust-divider { display: none; }
+  .trust-num { font-size: 28px; }
+
+  /* Como funciona */
+  .como-bg { padding: 40px 24px; border-radius: var(--r-lg); }
+  .como-steps { grid-template-columns: 1fr; gap: 36px; margin-top: 36px; }
+  .step-arrow { display: none; }
+
+  /* CTA Final */
+  .cta-final { padding: 56px 28px; border-radius: var(--r-lg); }
+  .cta-sub { font-size: 16px; }
+  .cta-final .btn-white { width: 100%; justify-content: center; padding: 16px 24px; }
+  .cta-blob--tr { width: 240px; height: 240px; top: -60px; right: -60px; }
+  .cta-blob--bl { width: 160px; height: 160px; bottom: -50px; left: -40px; }
+}
+
+/* ── ≤640px: PRODUTOS 1 coluna premium ── */
+@media (max-width: 640px) {
+  .produtos-grid { grid-template-columns: 1fr; gap: 20px; max-width: 440px; margin-left: auto; margin-right: auto; }
+  .produtos-grid-brigadeirao { grid-template-columns: 1fr; max-width: 440px; gap: 20px; }
+  .produto-img { height: auto; aspect-ratio: 1 / 1; }
+  .produto-title { font-size: 22px; }
+  .produto-body { padding: 22px 22px 26px; }
+  .produto-card .btn-sm { width: 100%; justify-content: center; padding: 14px 20px; font-size: 14px; }
+}
+
+/* ── ≤480px: MOBILE SMALL — densidade compacta ── */
+@media (max-width: 480px) {
+  /* Trust em 2x2 grid */
+  .trust-bar-inner { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+  /* Tipografia escalada */
+  .lead { font-size: 16px; }
+  .hero-tag { padding: 6px 14px; }
+  .hero-tag span { font-size: 11px; }
+
+  /* Hero badges menores */
+  .hero-badge-float { padding: 8px 12px; }
+  .hero-badge-float__name { font-size: 14px; }
+  .hero-badge-float--accent .hero-badge-float__name { font-size: 13px; }
+
+  /* Beneficios floating menores + visual mais compacto */
+  .beneficios-visual { aspect-ratio: 1 / 1; }
+  .beneficios-feature { padding: 10px 14px; }
+  .beneficios-feature--bl { bottom: 16px; left: 16px; }
+  .beneficios-feature--tr { top: 16px; right: 16px; }
+  .beneficios-feature__name { font-size: 13px; }
+
+  /* Depoimentos compactos */
+  .depo-bg { padding: 40px 20px; }
+  .depo-card { padding: 22px; }
+
+  /* Formatos 2 colunas compactas */
+  .formatos-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .formato-card { padding: 22px 16px; }
+  .formato-icon { font-size: 30px; }
+  .formato-name { font-size: 16px; }
+  .formato-desc { font-size: 11px; }
+
+  /* FAQ compacta */
+  .faq-q { padding: 18px 20px; font-size: 15px; }
+  .faq-a { padding: 0 20px 18px; font-size: 14px; }
+
+  /* CTA Final ainda menor */
+  .cta-blob--tr { width: 200px; height: 200px; top: -50px; right: -50px; }
+  .cta-blob--bl { width: 140px; height: 140px; }
+
+  /* Footer + WA flutuante reduzido */
+  footer { padding: 24px 20px; }
+  .wa-float { bottom: 20px; right: 20px; width: 56px; height: 56px; }
+  .wa-float svg { width: 28px; height: 28px; }
+}
